@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Model and binary assets
+*.task
+*.wasm
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

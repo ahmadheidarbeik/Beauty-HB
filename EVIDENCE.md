@@ -90,3 +90,29 @@ This is a bounded result for the named files/build, Samsung Galaxy S24 FE, Chrom
 **Licensing gate: PENDING.** The model's commercial-use basis is supported by a MediaPipe maintainer statement, so model-weight rights are no longer the primary unknown. The remaining release blocker is the unresolved third-party license/notice/source compliance for the exact `@mediapipe/tasks-vision@0.10.14` WASM artifacts. The JPG demo assets are handled by excluding them from distribution.
 
 No dependency upgrade, code change, asset replacement, runtime test or repeated privacy/offline test was performed as part of this audit. Revisit this gate only if the exact dependency artifacts change or new authoritative third-party compliance evidence becomes available.
+
+
+## Phase 01 — MediaPipe WASM follow-up and interim decision
+
+**Review date:** 2026-12-26  
+**Scope:** Read-only comparison of the pinned `@mediapipe/tasks-vision@0.10.14` package with selected later releases; no package installation, download, migration, runtime test or project-file modification was performed during the comparison.
+
+### Comparison outcome
+
+- The reviewed later package versions continue to declare Apache-2.0 and did not provide a verified improvement in the third-party notice/source evidence for the bundled WASM artifacts.
+- Version `0.10.36` did not establish a licensing advantage over the pinned `0.10.14`.
+- Version `1.5.0` changes the default WASM loading behavior when no base path is supplied, using versioned resources from Google's hosted MediaPipe path. An offline deployment would therefore need an explicit local WASM base path and a separate compatibility review.
+- Version `1.5.1-rc` is a pre-release candidate and is not an appropriate reason to migrate a currently working experiment.
+- The upstream response in MediaPipe issue [#6431](https://github.com/google-ai-edge/mediapipe/issues/6431) does not provide a retrospective third-party notice/source breakdown for the older published 0.10.14 artifacts. The exact third-party obligations of the pinned WASM binaries therefore remain unresolved.
+
+### Interim engineering and distribution decision
+
+**Decision: KEEP the existing `0.10.14` experiment unchanged; DO NOT migrate solely to address this licensing question.**
+
+The current version remains suitable for continued controlled internal development and evaluation, subject to the project's other gates. This decision is not commercial-distribution clearance. Do not package, distribute or deploy the exact 0.10.14 WASM artifacts in a salon release or commercial trial until their applicable third-party license, notice and source obligations are independently resolved, or the artifacts are replaced by a specifically reviewed alternative.
+
+Preserve the previously observed visual and offline behavior as evidence; do not repeat those tests merely because this licensing follow-up was performed. Any future replacement must be reviewed for licensing and then checked for local/offline loading and compatibility with the three approved looks before adoption.
+
+**Licensing gate remains PENDING.** The MediaPipe model's commercial-use basis remains CLEAR* as recorded above; this follow-up does not change that assessment. The unresolved item is the third-party compliance record for the exact WASM artifacts, not a finding that the whole MediaPipe package or model is prohibited.
+
+No source code, dependency pin, runtime asset, experiment file, architecture, or `main` branch was changed. No commit was made to `main`.

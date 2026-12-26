@@ -15,9 +15,15 @@ Use consenting adults and products already available to the participating profes
 
 ## A · Capture and offline operation
 
-Test five people × two phones × three independent repositioned captures, 30 attempts. Use the same lighting and distance marks. Record first-pass failures and one guided retry separately. Aim for at least 27/30 accepted within one retry, at least 13/15 per device. All staged zero-face and multi-face cases must block automated rendering. An unreadable target must disable reference-based conclusions.
+Test five people × two phones × three independent repositioned captures, 30 attempts. Use the same lighting and distance marks. Record first-pass failures and one guided retry separately. Aim for at least 27/30 accepted within one retry, at least 13/15 per device.
+
+**Face-count policy:** zero detected faces must block rendering. One detected face may proceed. When multiple faces are detected, proceed only when one clearly dominant primary face is identified and the other faces are materially smaller; reject ambiguous cases with similarly prominent faces. This is intentional for realistic salon environments where a bystander may appear in the background. Recommend that users capture in a quieter setting, but do not reject every multi-face image automatically. Validate the dominance threshold on target devices and record accepted/rejected cases by reason. An unreadable target must disable reference-based conclusions.
 
 After provisioning, disable connectivity, restart the browser, open a fresh session and render all three looks. Inspect network activity online too. Require zero client-image uploads and no remote dependency during consultation. Report cold start and median and worst preview times by phone. Initial target is median under three seconds after model initialization. Record unsupported devices explicitly.
+
+**Previously observed offline result (exploratory, one device):** On 2026-12-26, the owner tested the installed CMeIn experiment on a Samsung Galaxy S24 FE. With Airplane Mode enabled, Lip Colour, Eye Shadow and Blush worked; after Force Stop, relaunch in Airplane Mode and another run, all three also worked. The result supports offline feasibility on that device and tested experiment. Candidate/build identity and timings were not recorded here, so this does not close the fresh-session, two-phone, timing or release gates above.
+
+**Privacy audit (bounded PASS):** On 2026-12-26, source inspection of `test.html`, `engine-local.js`, `service-worker.js` and `manifest.json`, plus Chrome Remote Debugging Network observation during image selection and execution of all three looks on a Samsung Galaxy S24 FE (SM-S721B), Chrome 159.0.8154.112, found no client-image upload path or external image-data transmission in the inspected files/session. The selected image appeared as a local `blob:http://localhost:8081/...` URL; observed MediaPipe JS/WASM/model resources were local, Service Worker-served or cached. No external requests appeared when filtering out `localhost`. Local `favicon.ico` and `manifest.json` fetches failed with `ERR_CONNECTION_REFUSED`; these were local resource failures, not uploads. See [EVIDENCE.md](EVIDENCE.md), “Phase 01 — Privacy / No Image Transmission Audit”. This PASS is scoped to the named files, device, browser and session; it is not a universal guarantee for future builds or all environments. Repeat after changes to image handling, networking, runtime dependencies or Service Worker behavior.
 
 ## B · Preview and feasibility
 
@@ -48,6 +54,7 @@ Offer simple regional notes only when the artist says they change an actionable 
 | Decline saving, cancel, restart, expire, delete, deny camera, fill storage | No silent persistence, cross-session leakage or false save confirmation |
 | Network loss and interrupted asset update | Last complete installation works. Missing assets give actionable instructions |
 | Consented recall on event day | Correct client, artist, selected revision and real trial clearly distinguished |
+| Phase 01 privacy audit, 2026-12-26 | **PASS (scoped):** source inspection and live Network observation found no image-upload path or external image-data transmission in the inspected files/session; see EVIDENCE.md. Re-audit after relevant changes |
 
 Block release for unauthorized disclosure, silent data loss, wrong-client recall, unresolved required rights, unapproved substitutions or reproducible severe distortion. Retest every fix, then repeat one full offline consultation. Revert to the last verified bundle or disable the affected optional function.
 

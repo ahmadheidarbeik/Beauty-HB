@@ -25,7 +25,7 @@ State order is draft, capture accepted or manual consultation, proposed, client 
 | Component | Input | Output and fallback |
 |---|---|---|
 | Capture | Local file or camera frame, device profile | Orientation-normalized sRGB working copy, size, quality flags. Preserve originals separately only with permission |
-| Geometry | Working copy | Face count, relative face prominence, normalized landmarks, orientation and coordinate transform. Face count and relative prominence. Zero faces block rendering. One face proceeds. Multiple faces proceed only when one primary face is clearly dominant and all other faces are materially smaller; multiple similarly prominent or ambiguous faces block rendering. |
+| Geometry | Working copy | Face count, relative face prominence, normalized landmarks, orientation and coordinate transform. Zero faces block rendering. One face proceeds. Multiple faces proceed only when one primary face is clearly dominant and all other faces are materially smaller; multiple similarly prominent or ambiguous faces block rendering. |
 | Colour | Working copy, optional recognized chart, marked regions | Method, reference ID, quality state and relative colour readings. Invalid reference disables calibrated claims |
 | Observations | Region and source | Optional qualitative note for forehead, nose, cheeks or chin. Missing stays unknown |
 | Catalog | Artist profile and selected items | Eligible product and technique IDs, availability and optional substitutes |

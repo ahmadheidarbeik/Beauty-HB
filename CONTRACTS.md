@@ -10,7 +10,7 @@ The product is a Persian RTL web app for one salon on one controlled device. Sta
 |---|---|---|
 | Setup | Enter display name, optional logo, techniques and approved looks | Edit or disable a look without re-entering inventory. No default claim of artist ability |
 | New consultation | Explain purpose, obtain permission for processing and choose temporary or saved session | Temporary by default. Declining a photo leaves an artist-led style discussion available |
-| Capture | Align one face, choose camera or local photo, retake as needed | Show a single actionable reason for each failure. Example Persian message «فقط یک چهره در تصویر باشد» |
+| Capture | Align one clearly dominant primary face, choose camera or local photo, retake as needed | Reject images with no face or with multiple similarly prominent/ambiguous faces. Accept one clear face, including a clearly dominant primary face with materially smaller background people. Recommend a quiet capture area without other people. Example Persian guidance: «چهره‌ی اصلی باید واضح و غالب باشد؛ بهتر است در محیطی خلوت و بدون افراد دیگر عکس بگیرید.» |
 | Preferences | Select occasion, intensity, preferred and excluded colours, time, optional outfit colour | Keep unknown distinct from no preference. Avoid medical histories |
 | Compare | View original and up to three eligible looks, edit lips, eyes or blush, undo/reset | Keep crop, scale and lighting constant. Mark every digital preview «پیش‌نمایش تقریبی» |
 | Trial | Optionally compare real samples, record artist choice | A sample photo and a simulation carry distinct labels |
@@ -25,7 +25,7 @@ State order is draft, capture accepted or manual consultation, proposed, client 
 | Component | Input | Output and fallback |
 |---|---|---|
 | Capture | Local file or camera frame, device profile | Orientation-normalized sRGB working copy, size, quality flags. Preserve originals separately only with permission |
-| Geometry | Working copy | Face count, normalized landmarks, orientation and coordinate transform. Zero or multiple faces block rendering |
+| Geometry | Working copy | Face count, relative face prominence, normalized landmarks, orientation and coordinate transform. Face count and relative prominence. Zero faces block rendering. One face proceeds. Multiple faces proceed only when one primary face is clearly dominant and all other faces are materially smaller; multiple similarly prominent or ambiguous faces block rendering. |
 | Colour | Working copy, optional recognized chart, marked regions | Method, reference ID, quality state and relative colour readings. Invalid reference disables calibrated claims |
 | Observations | Region and source | Optional qualitative note for forehead, nose, cheeks or chin. Missing stays unknown |
 | Catalog | Artist profile and selected items | Eligible product and technique IDs, availability and optional substitutes |

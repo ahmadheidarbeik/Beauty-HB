@@ -76,3 +76,10 @@ Proposed targets are setup within 30 minutes per salon, median digital consultat
 - The 17 demo JPGs with unknown provenance must remain outside product and demo distribution unless their rights are established.
 
 **Current licensing gate: PENDING.** This is a scoped documentation assessment, not a legal opinion. No code, dependency, asset or runtime changes are implied.
+
+
+### MediaPipe WASM follow-up decision (2026-12-26)
+
+The read-only comparison of selected later MediaPipe Tasks Vision releases did not establish a licensing-evidence improvement over the pinned `0.10.14` WASM artifacts. Do not upgrade solely to address this issue. Keep the current experiment unchanged for controlled internal development; do not include or deploy these exact WASM artifacts in a salon release or commercial trial while their third-party license/notice/source obligations remain unresolved. Reassess only if authoritative compliance evidence becomes available or a specific replacement is proposed. Any replacement requires its own licensing review and local/offline compatibility check. This does not change the model's separately documented CLEAR* commercial-use basis.
+
+**Release implication:** licensing remains **PENDING**; no commercial distribution clearance is granted by this decision. See [EVIDENCE.md](EVIDENCE.md), “Phase 01 — MediaPipe WASM follow-up and interim decision”.

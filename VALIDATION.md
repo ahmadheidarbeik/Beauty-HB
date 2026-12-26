@@ -55,6 +55,7 @@ Offer simple regional notes only when the artist says they change an actionable 
 | Network loss and interrupted asset update | Last complete installation works. Missing assets give actionable instructions |
 | Consented recall on event day | Correct client, artist, selected revision and real trial clearly distinguished |
 | Phase 01 privacy audit, 2026-12-26 | **PASS (scoped):** source inspection and live Network observation found no image-upload path or external image-data transmission in the inspected files/session; see EVIDENCE.md. Re-audit after relevant changes |
+| Phase 01 licensing audit, 2026-12-26 | **PENDING:** CMeIn MIT and MediaPipe model commercial-use basis documented; `@mediapipe/tasks-vision@0.10.14` third-party WASM notice/source obligations remain unresolved. Exclude unlicensed demo JPGs from release bundles; see EVIDENCE.md |
 
 Block release for unauthorized disclosure, silent data loss, wrong-client recall, unresolved required rights, unapproved substitutions or reproducible severe distortion. Retest every fix, then repeat one full offline consultation. Revert to the last verified bundle or disable the affected optional function.
 
@@ -65,3 +66,13 @@ Every report must include date, candidate SHA, dependency hashes, device/browser
 Start with two or three salons. Record setup minutes, consultation minutes, offers, completed sessions, sessions without founder help, accepted recipes, bookings, actual payments for consultations, repeat use and support minutes. Track trial length and denominators by salon. Define booking conversion as bookings within seven days divided by eligible completed consultations with seven days of follow-up. Exclude existing bookings. Record pre-pilot comparison figures if available. Do not infer causation from a small cohort.
 
 Proposed targets are setup within 30 minutes per salon, median digital consultation within ten minutes excluding physical application and waiting, eight executable choices per ten completed sessions and independent repeat use in at least two salons. Offer a specific renewal price before the free period ends. Count paid renewals separately from expressions of interest. Expand only after at least two paid renewals and positive contribution after support time and kit costs. Otherwise review workflow, pricing or closure before adding features.
+
+
+## Phase 01 — Licensing gate status (reviewed 2026-12-26)
+
+- CMeIn engine MIT obligations: preserve copyright notice and license text.
+- MediaPipe Face Landmarker `float16/1` model: commercial use and redistribution are supported by a MediaPipe maintainer statement; retain the exact artifact hash and source evidence.
+- `@mediapipe/tasks-vision@0.10.14`: Apache-2.0 is declared, but third-party obligations for the exact bundled WASM artifacts remain unresolved. The upstream issue #6431 was closed as stale, not resolved. Do not mark the licensing gate PASS until the applicable notices/source obligations are addressed or the exact artifacts are replaced with a reviewed release.
+- The 17 demo JPGs with unknown provenance must remain outside product and demo distribution unless their rights are established.
+
+**Current licensing gate: PENDING.** This is a scoped documentation assessment, not a legal opinion. No code, dependency, asset or runtime changes are implied.

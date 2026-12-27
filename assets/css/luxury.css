@@ -1,0 +1,468 @@
+/* ========================================================================
+   CMeIn Luxury Dark UI — Design System
+   Palette:
+     Background: #111111
+     Secondary:  #1D1B1B
+     Panel:      #242120
+     Rose Gold:  #C49A78
+     Champagne:  #E8DFD5
+     Text:       #F5F0EB (primary), #A69A91 (secondary)
+   ======================================================================== */
+
+/* --- Base --- */
+html {
+  box-sizing: border-box;
+}
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #111111;
+  color: #F5F0EB;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: 20px; }
+h2 { font-size: 16px; }
+h3 { font-size: 14px; }
+
+p { margin: 0; }
+pre {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  background: #1D1B1B;
+  border: 1px solid #2A2725;
+  border-radius: 6px;
+  padding: 8px;
+  overflow: auto;
+  max-height: 200px;
+  color: #A69A91;
+}
+
+/* --- Header --- */
+.lux-header {
+  background: #1D1B1B;
+  border-bottom: 1px solid #2A2725;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lux-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lux-logo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #F5F0EB;
+}
+
+.lux-logo-accent {
+  color: #C49A78;
+}
+
+.lux-subtitle {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #C49A78;
+}
+
+.lux-status-bar {
+  display: flex;
+  gap: 24px;
+  font-size: 11px;
+}
+
+.lux-status-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #A69A91;
+}
+
+.lux-status-item .lux-value {
+  color: #F5F0EB;
+  font-weight: 600;
+}
+
+/* --- Main --- */
+.lux-main {
+  flex: 1;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.lux-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* --- Panels --- */
+.lux-panel {
+  background: #242120;
+  border: 1px solid #2A2725;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lux-panel h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #C49A78;
+}
+
+/* --- Preview Area --- */
+.lux-preview-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.lux-image-card {
+  background: #1D1B1B;
+  border: 1px solid #2A2725;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lux-image-card canvas {
+  width: 100%;
+  height: auto;
+  max-width: 400px;
+  background: #111111;
+  border-radius: 6px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* --- Controls --- */
+.lux-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+button {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #2A2725;
+  background: #1D1B1B;
+  color: #F5F0EB;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  border-color: #C49A78;
+  background: #2A2725;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: #C49A78;
+  border-color: #C49A78;
+  color: #111111;
+}
+
+button.primary:hover:not(:disabled) {
+  background: #D8B094;
+  border-color: #D8B094;
+}
+
+button.danger {
+  border-color: #4A1C2C;
+  color: #F5F0EB;
+}
+
+button.danger:hover:not(:disabled) {
+  border-color: #8E3B46;
+  background: #2A1C20;
+}
+
+.file-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lux-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #2A2725;
+  background: #1D1B1B;
+  color: #F5F0EB;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.lux-upload-btn:hover {
+  border-color: #C49A78;
+  background: #2A2725;
+}
+
+.lux-upload-btn:active {
+  transform: scale(0.98);
+}
+
+/* --- Analysis Panel --- */
+.lux-analysis {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lux-metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid #2A2725;
+  font-size: 12px;
+}
+
+.lux-metric:last-child {
+  border-bottom: none;
+}
+
+.lux-metric-label {
+  color: #A69A91;
+}
+
+.lux-metric-value {
+  color: #F5F0EB;
+  font-weight: 600;
+  font-family: ui-monospace, monospace;
+}
+
+.lux-metric-value.ok { color: #4ADE80; }
+.lux-metric-value.warn { color: #FBBF24; }
+.lux-metric-value.err { color: #F87171; }
+
+.lux-error {
+  background: #2A1C20;
+  border: 1px solid #4A1C2C;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.lux-error .lux-metric-label { color: #F87171; }
+
+/* --- Control Panel --- */
+.lux-control-panel .lux-btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* --- Effects / Status indicators --- */
+.lux-effects {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lux-effect-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid #2A2725;
+}
+
+.lux-effect-row:last-child {
+  border-bottom: none;
+}
+
+.tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tag.pass { background: #1E3A2E; color: #4ADE80; border: 1px solid #3A5E4E; }
+.tag.fail { background: #3A1C1C; color: #F87171; border: 1px solid #5E3A3A; }
+.tag.blocked { background: #3A2E1C; color: #FBBF24; border: 1px solid #5E4E3A; }
+.tag.unverified { background: #1C2E3A; color: #93C5FD; border: 1px solid #3A4E5E; }
+
+/* --- TIMINGS & NETWORK --- */
+.lux-timings, .lux-network-log, .lux-env-summary {
+  font-size: 11px;
+  color: #A69A91;
+  padding: 8px 0;
+  border-top: 1px solid #2A2725;
+  margin-top: 8px;
+}
+
+/* --- Existing engine panels (kept for compatibility) --- */
+#src-status {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#src-status.ok {
+  background: #1E3A2E;
+  color: #4ADE80;
+  border: 1px solid #3A5E4E;
+}
+
+#src-status.error {
+  background: #3A1C1C;
+  color: #F87171;
+  border: 1px solid #5E3A3A;
+}
+
+#detect-result {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#detect-result.ok { background: #1E3A2E; color: #4ADE80; border: 1px solid #3A5E4E; }
+#detect-result.error { background: #3A1C1C; color: #F87171; border: 1px solid #5E3A3A; }
+
+#image-status {
+  font-size: 12px;
+  color: #A69A91;
+  padding: 6px 0;
+}
+
+#image-status.ok { color: #4ADE80; }
+
+/* --- Footer --- */
+.lux-footer {
+  background: #1D1B1B;
+  border-top: 1px solid #2A2725;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #A69A91;
+}
+
+.lux-footer .lux-local {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lux-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 8px #4ADE80;
+  animation: lux-pulse 2s infinite;
+}
+
+@keyframes lux-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .lux-main {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .lux-preview-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .lux-image-card canvas {
+    max-width: 100%;
+  }
+
+  .lux-header {
+    padding: 12px 16px;
+  }
+
+  .lux-status-bar {
+    gap: 16px;
+  }
+
+  .lux-footer {
+    padding: 10px 16px;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .lux-main {
+    padding: 12px;
+  }
+
+  .lux-panel {
+    padding: 16px;
+  }
+
+  .lux-image-card {
+    padding: 12px;
+  }
+
+  h1 { font-size: 17px; }
+  h2 { font-size: 14px; }
+}

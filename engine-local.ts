@@ -91,6 +91,9 @@ export async function detectFace(image: Img): Promise<Detection> {
       crop.getContext('2d')!.drawImage(image, c.x * image.width, c.y * image.height, c.w * image.width, c.h * image.height, 0, 0, crop.width, crop.height);
       const found = facesIn(lm, crop);
       if (!found.length) continue;
+      // Re-apply ambiguity check on cropped result: if the crop still contains
+      // multiple similarly-sized faces, do not accept it as a dominant primary face.
+      if (found.length > 1 && found[1].width > found[0].width * 0.85) continue;
       // Back into the coordinates of the whole photo.
       points = found[0].points.map(p => ({ x: c.x + p.x * c.w, y: c.y + p.y * c.h }));
       width = found[0].width / k;
@@ -99,6 +102,10 @@ export async function detectFace(image: Img): Promise<Detection> {
     }
     if (!points) return { ok: false, reason: 'none' };
   } else {
+    // Multi-face ambiguity threshold (0.85) is provisional and pending device-level validation.
+    // Owner-approved policy: proceed only when one face is clearly dominant and all others are
+    // materially smaller. Multiple similarly sized or ambiguous faces must be rejected.
+    // This threshold should be tuned on target phones; it is not yet validated by capture tests.
     if (faces.length > 1 && faces[1].width > faces[0].width * 0.85) return { ok: false, reason: 'several' };
     points = faces[0].points;
     width = faces[0].width;

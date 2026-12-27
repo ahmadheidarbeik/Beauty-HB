@@ -24,6 +24,7 @@ export class CameraManager {
     this.latencyHistory = [];
     this.maxLatencyHistory = options.maxLatencyHistory || 60;
     this.facingMode = options.facingMode || 'user'; // 'user' = front-facing
+    this._videoTimeout = null;
     this.constraints = {
       video: {
         facingMode: this.facingMode,
@@ -47,6 +48,9 @@ export class CameraManager {
     }
 
     this.videoElement = videoElement;
+    if (!this.videoElement) {
+      return { ok: false, error: 'Video element is required' };
+    }
     this.facingMode = opts.facingMode || this.facingMode;
     this.constraints.video.facingMode = this.facingMode;
 
@@ -68,19 +72,33 @@ export class CameraManager {
 
     // Wait for video to have dimensions
     await new Promise((resolve, reject) => {
+      const releaseStream = () => {
+        if (this.stream) {
+          this.stream.getTracks().forEach((track) => track.stop());
+          this.stream = null;
+        }
+      };
       const onLoaded = () => {
         if (this.videoElement.videoWidth > 0 && this.videoElement.videoHeight > 0) {
+          if (this._videoTimeout !== null) {
+            clearTimeout(this._videoTimeout);
+            this._videoTimeout = null;
+          }
           resolve();
         }
       };
-      const onError = () => reject(new Error('Video failed to load'));
+      const onError = () => {
+        releaseStream();
+        reject(new Error('Video failed to load'));
+      };
       this.videoElement.addEventListener('loadedmetadata', onLoaded, { once: true });
       this.videoElement.addEventListener('error', onError, { once: true });
       // Timeout fallback
-      setTimeout(() => {
+      this._videoTimeout = setTimeout(() => {
         if (this.videoElement.videoWidth > 0 && this.videoElement.videoHeight > 0) {
           resolve();
         } else {
+          releaseStream();
           reject(new Error('Video dimensions not available'));
         }
       }, 5000);

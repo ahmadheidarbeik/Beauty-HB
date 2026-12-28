@@ -79,7 +79,7 @@
 | `main` | Untouched | Default branch, must not be modified |
 | `docs/phase-01-reconciliation` | Exists | Richer Phase 01 documentation candidate; not merged |
 | `phase-01/implementation-2026-12-26` | Exists | Phase 01 implementation baseline (HEAD `f78e784`) |
-| `phase-01/work-audit-2026-12-27` | Active | Current work branch (HEAD `bce2447`) |
+| `phase-01/work-audit-2026-12-27` | Active | Current work branch (HEAD `2ae84c9`) |
 | `delivery/cmein-beauty-studio` | Exists | CMeIn UI delivery branch (HEAD `9bc8760`) |
 
 ### Commits on Active Branch (`phase-01/work-audit-2026-12-27`)
@@ -200,7 +200,7 @@ The `.ts` source uses remote CDN URLs; the delivered `.js` uses local bundled as
 | **A** · Capture and offline operation | 5 people × 2 phones × 3 captures = 30 attempts; offline restart; all three looks | NOT TESTED | EVIDENCE.md: S24 FE offline PASS (one device, historical) | Not a two-device pass |
 | **B** · Preview and feasibility | 15 source/look pairs; lip/eye/blush placement; artist acceptance | NOT TESTED | Owner visually approved all three (historical) | Not independently verified |
 | **C** · Colour and foundation | CIEDE2000; swatch trials; held-out references | NOT TESTED | No colour testing performed | C4 = Owner decision pending |
-| **D** · Optional observations | Regional notes only if actionable | NOT TESTED | Deferred per VALIDATION.md | |
+| **D** · Optional observations | Regional notes only if actionable | NOT TESTED | Deferment PROPOSED (not formally approved by Owner); Gate D remains open | |
 | **E** · iOS Safari Compatibility | iPhone 17 Pro Max, iOS 27.2.1, Safari; camera, MediaPipe, all three effects | NOT TESTED | Gate E added to docs; device not yet tested | Physical device required |
 | **Licensing gate** | MediaPipe WASM third-party obligations | PENDING | EVIDENCE.md: CONDITIONAL/UNRESOLVED | Owner decision required |
 

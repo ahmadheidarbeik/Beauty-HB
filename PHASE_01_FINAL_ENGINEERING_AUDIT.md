@@ -191,10 +191,10 @@ No unexpected divergence or conflicting changes detected. All existing work pres
 |------|--------|
 | Current status | NOT TESTED |
 | Verified evidence | None |
-| Missing evidence | Observation protocol, artist confirmation of actionable value |
-| Outstanding risks | None if deferred |
-| Exact next action | Defer unless artist confirms decision impact |
-| Can close? | NO — DEFERRED |
+| Missing evidence | Observation protocol, artist confirmation of decision impact |
+| Outstanding risks | None if deferment is formally adopted |
+| Exact next action | Propose deferment to Owner; Gate D remains open unless Owner formally approves deferment |
+| Can close? | NO — NOT TESTED; deferment PROPOSED but not formally approved by Owner |
 
 ### Gate E — iOS Safari Compatibility
 

@@ -120,11 +120,11 @@
 
 **Missing evidence:** Observation protocol; artist confirmation of decision impact
 
-**Outstanding risks:** None if properly deferred
+**Outstanding risks:** None if deferment is formally adopted
 
-**Exact next action:** Defer unless artist confirms observations change actionable decisions.
+**Exact next action:** Propose deferment to Owner; Gate D remains open unless Owner formally approves deferment
 
-**Can close? NO** — DEFERRED pending artist input.
+**Can close? NO** — NOT TESTED; deferment PROPOSED but not formally approved by Owner input.
 
 ---
 

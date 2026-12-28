@@ -189,7 +189,7 @@ All four cleanup gaps from PR #2 Finding C have been fixed in `camera-manager.js
 | A · Capture and offline operation | 5 people × 2 phones × 3 captures = 30 attempts; offline restart; all three looks | NOT TESTED | EVIDENCE.md: S24 FE offline PASS (one device, limited) |
 | B · Preview and feasibility | 15 source/look pairs; lip/eye/blush placement; artist acceptance | NOT TESTED | Owner visually approved all three effects (historical) |
 | C · Colour and foundation | CIEDE2000; swatch trials; held-out references | NOT TESTED | No colour testing performed |
-| D · Optional observations | Regional notes only if actionable | NOT TESTED | Deferred per VALIDATION.md |
+| D · Optional observations | Regional notes only if actionable | NOT TESTED | NOT TESTED — DEFERMENT PROPOSED — NOT FORMALLY APPROVED — OPEN |
 | E · iOS Safari Compatibility | iPhone 17 Pro Max, iOS 27.2.1, Safari; camera, MediaPipe, all three effects | NOT TESTED | Gate E added to VALIDATION.md and all tracking docs; device not yet tested |
 | Licensing gate | MediaPipe WASM third-party obligations | PENDING | EVIDENCE.md: CONDITIONAL/UNRESOLVED |
 

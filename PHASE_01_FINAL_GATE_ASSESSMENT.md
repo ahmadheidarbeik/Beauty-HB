@@ -17,7 +17,7 @@
 | A | Capture and offline operation (5 people × 2 phones × 3 captures) | NOT TESTED | NO | No device testing performed |
 | B | Preview and feasibility (15 source/look pairs, artist acceptance) | NOT TESTED | NO | No artist, participants, or products arranged |
 | C | Colour and foundation (CIEDE2000, swatch trials) | NOT TESTED | NO | No colour target, no measurement setup |
-| D | Optional observations | NOT TESTED | NO | Deferred — no decision impact |
+| D | Optional observations | NOT TESTED | NO | NOT TESTED — DEFERMENT PROPOSED — NOT FORMALLY APPROVED — OPEN |
 | E | iOS Safari Compatibility (iPhone 17 Pro Max, iOS 27.2.1, Safari) | NOT TESTED | NO | No physical iPhone testing |
 | Licensing | MediaPipe WASM third-party obligations | PENDING | NO | Owner decision required |
 
@@ -202,7 +202,7 @@
 | A | NOT TESTED | Source inspection + historical S24 FE data | Device testing (5 people × 2 phones × 3 captures) | NO |
 | B | NOT TESTED | Source inspection + historical owner approval | Artist review + 15 source/look pairs | NO |
 | C | NOT TESTED | None | Colour target + swatch trials + Owner decision | NO |
-| D | NOT TESTED | None | Defer — no decision impact | NO (deferred) |
+| D | NOT TESTED | None | NOT TESTED — DEFERMENT PROPOSED — NOT FORMALLY APPROVED — OPEN | NO |
 | E | NOT TESTED | Infrastructure verified (HTTPS, cert) | Physical iPhone testing | NO |
 | Licensing | PENDING | Source inspection + EVIDENCE.md audit | Owner decision (R3, R4) | NO |
 

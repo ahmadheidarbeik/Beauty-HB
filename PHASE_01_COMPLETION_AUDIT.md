@@ -10,14 +10,15 @@
 **Test UI workspace:** `Z:\Ai\beauty studio\kilo-test-cmein\test`
 **Local server:** `python -m http.server 8000 --bind 0.0.0.0` (PID 31840, running)
 **Local server URL:** `http://localhost:8000/test.html`
+**Designated iOS test device:** iPhone 17 Pro Max, iOS 27.2.1, Safari (NOT yet tested)
 
 ---
 
 ## Executive Summary
 
-Phase 01 is in progress. The CMeIn UI delivery (PR #2, commit `9bc8760`) is complete and under review with "Changes requested". The Phase 01 work branch `phase-01/work-audit-2026-12-27` has been created from reconciliation head `f78e784` with all CMeIn UI files copied in. No Phase 01 remediation has been performed yet. All four required report documents are being created in this session.
+Phase 01 is in progress. The CMeIn UI delivery (PR #2, commit `9bc8760`) is complete and under review with "Changes requested". The Phase 01 work branch `phase-01/work-audit-2026-12-27` has been created from reconciliation head `f78e784` with all CMeIn UI files copied in. R1 (camera lifecycle fix) and R2 (face ambiguity documentation) have been implemented and pushed as commit `ce6a153`. All four required report documents exist. Gate E (iOS Safari Compatibility) has been added with the designated test device (iPhone 17 Pro Max, iOS 27.2.1, Safari) but no device-level testing has been performed.
 
-**Overall Phase 01 status: IN PROGRESS — no gate has PASS or DEFER/STOP decision yet.**
+**Overall Phase 01 status: IN PROGRESS — no gate has PASS or DEFER/STOP decision yet. R1 and R2 implemented but NOT device-tested.**
 
 ---
 
@@ -52,9 +53,11 @@ The 0.85 threshold is provisional — no validation evidence supports it. The Ow
 
 **Engine sync:** `engine-local.ts` and `engine-local.js` appear functionally equivalent for face detection logic, but the `.ts` file uses CDN URLs while `.js` uses local assets — this is intentional for the local test build.
 
-**Status:** NOT TESTED — no device-level validation of face ambiguity behavior has been performed.
+**Status:** IMPLEMENTED (commit `ce6a153`) — NOT device-tested.
 
-**Proposed action:** Document the 0.85 threshold as provisional; recommend device-level validation of dominant-face detection; add ambiguity re-check in RETRY_CROPS path.
+The 0.85 threshold is documented as provisional in both `engine-local.js` and `engine-local.ts`. The RETRY_CROPS path now re-applies the multi-face ambiguity check on cropped results. TypeScript and JavaScript are synchronized.
+
+**Proposed action:** Device-level validation required on iPhone 17 Pro Max (iOS 27.2.1, Safari) — single-face, dominant-primary-with-smaller-background, and ambiguous equal-size multi-face cases.
 
 **Acceptance criterion:** Device-level test showing correct accept/reject for single-face, dominant-primary-with-smaller-background, and ambiguous equal-size multi-face cases.
 
@@ -108,11 +111,17 @@ The `.ts` source uses remote CDN URLs; the delivered `.js` uses local bundled as
 
 5. **UI error handling** (test.html lines 406–408): Camera startup errors are caught and displayed in the UI, so error reporting to the user is partially covered.
 
-**Status:** NOT TESTED — no camera failure scenario has been exercised.
+**Status:** IMPLEMENTED (commit `ce6a153`) — NOT device-tested.
 
-**Proposed action:** Fix stream release on all failure paths in `start()`; store and clear timeout handle; add null check on `videoElement`; add event listener cleanup on failure.
+All four cleanup gaps from PR #2 Finding C have been fixed in `camera-manager.js`:
+1. ✅ Stream released on video dimension timeout rejection (`releaseStream()` called before `reject()`)
+2. ✅ Stream released on video `error` event (`releaseStream()` called before `reject()`)
+3. ✅ Timeout handle stored in `this._videoTimeout`, cleared on successful video load
+4. ✅ Null check on `videoElement` at start of `start()`
 
-**Acceptance criterion:** Camera start failure (denied permission, no camera, timeout) releases all tracks and leaves no hanging timeout or listeners.
+**Proposed action:** Device-level testing required on iPhone 17 Pro Max (iOS 27.2.1, Safari) — deny camera permission, no camera available, video timeout scenarios.
+
+**Acceptance criterion:** Camera start failure (denied permission, no camera, timeout) releases all tracks and leaves no hanging timeout or listeners on iOS Safari.
 
 ---
 
@@ -155,6 +164,24 @@ The `.ts` source uses remote CDN URLs; the delivered `.js` uses local bundled as
 
 ---
 
+### Finding E+1: iOS Safari Compatibility (Gate E)
+
+**Files inspected:**
+- `camera-manager.js` — `start()`, `stop()`, `_frameLoop()` (R1 fixes applied in ce6a153)
+- `engine-local.js` / `engine-local.ts` — `detectFace()`, `RETRY_CROPS` (R2 fixes applied in ce6a153)
+- `test.html` — UI entry point
+- `assets/mediapipe/vision_bundle.mjs`, `assets/mediapipe/wasm/*.wasm`, `assets/model/face_landmarker.task`
+
+**Finding:** Gate E has been added to VALIDATION.md and all Phase 01 tracking documents with the designated physical iOS test device (iPhone 17 Pro Max, iOS 27.2.1, Safari). No device-level testing has been performed. All iOS-specific items are marked NOT TESTED.
+
+**Designated test device:** iPhone 17 Pro Max, iOS 27.2.1, Safari (assigned for Stage 0 device testing, not yet executed).
+
+**Proposed action:** Device-level testing required on iPhone 17 Pro Max for all Gate E test cases (camera permissions, MediaPipe/WASM loading, face detection, all three effects, touch/orientation/safe areas, memory, offline behavior, privacy).
+
+**Acceptance criterion:** Physical iPhone 17 Pro Max (iOS 27.2.1, Safari) testing executed with evidence (build/commit, Safari version, test steps, outcomes, screenshots/logs).
+
+---
+
 ## 3. Phase 01 Gate Status Summary
 
 | Gate | Requirement | Current Status | Evidence |
@@ -163,6 +190,7 @@ The `.ts` source uses remote CDN URLs; the delivered `.js` uses local bundled as
 | B · Preview and feasibility | 15 source/look pairs; lip/eye/blush placement; artist acceptance | NOT TESTED | Owner visually approved all three effects (historical) |
 | C · Colour and foundation | CIEDE2000; swatch trials; held-out references | NOT TESTED | No colour testing performed |
 | D · Optional observations | Regional notes only if actionable | NOT TESTED | Deferred per VALIDATION.md |
+| E · iOS Safari Compatibility | iPhone 17 Pro Max, iOS 27.2.1, Safari; camera, MediaPipe, all three effects | NOT TESTED | Gate E added to VALIDATION.md and all tracking docs; device not yet tested |
 | Licensing gate | MediaPipe WASM third-party obligations | PENDING | EVIDENCE.md: CONDITIONAL/UNRESOLVED |
 
 ---
@@ -173,21 +201,25 @@ The `.ts` source uses remote CDN URLs; the delivered `.js` uses local bundled as
 |----------|--------|------|--------|
 | Source repo (`Z:\Ai\beauty studio\kilo-test-cmein\repo`) | detached | `1f11ed5` | Untracked `face_landmarker.task`; no modifications |
 | Test UI (`Z:\Ai\beauty studio\kilo-test-cmein\test`) | N/A | N/A | Not a git repo |
-| Delivery clone (`C:\Users\Ahmad\AppData\Local\Temp\kilo\delivery`) | `phase-01/work-audit-2026-12-27` | `f78e784` (base) | 15 untracked UI files copied in; no commits yet |
+| Delivery clone (`C:\Users\Ahmad\AppData\Local\Temp\kilo\delivery`) | `phase-01/work-audit-2026-12-27` | `ce6a153` | R1 and R2 implemented; 4 report docs updated; Gate E added |
 | GitHub target repo | `delivery/cmein-beauty-studio` | `9bc8760` | Pushed; PR #2 open (Changes requested) |
 
 ---
 
 ## 5. Files in Phase 01 Work Branch
 
-**Documentation (tracked, on branch f78e784):**
+**Documentation (tracked, on branch phase-01/work-audit-2026-12-27):**
 - `MASTER_PLAN.md` — Phase 01 plan (5–8 days, gates A–D)
 - `CONTRACTS.md` — Face-count policy, capture/color protocols
 - `EVIDENCE.md` — Privacy audit PASS, licensing PENDING, WASM follow-up
-- `VALIDATION.md` — Validation playbook, release checks
+- `VALIDATION.md` — Validation playbook, release checks (Gate E added)
+- `PHASE_01_COMPLETION_AUDIT.md` — Overarching audit, PR #2 findings A–E+1, gate status
+- `PHASE_01_REQUIREMENTS_TRACEABILITY.md` — Requirements mapped to implementation/evidence/gap/action
+- `PHASE_01_REMEDIATION_REPORT.md` — R1–R4 remediation status
+- `PHASE_01_TEST_EVIDENCE.md` — Test results by gate
 
-**UI/runtime files (untracked, copied from source workspace):**
-- `test.html`, `camera-manager.js`, `engine-local.js`, `engine-local.ts`
+**UI/runtime files (copied from source workspace, unmodified):**
+- `test.html`, `camera-manager.js` (R1 fixes applied), `engine-local.js` (R2 fixes applied), `engine-local.ts` (R2 fixes applied)
 - `assets/css/premium.css`, `assets/css/luxury.css`
 - `assets/mediapipe/vision_bundle.mjs`, `.mjs.map`, `vision.d.ts`
 - `assets/mediapipe/wasm/vision_wasm_internal.js`, `.wasm`, `vision_wasm_nosimd_internal.js`, `.wasm`
@@ -203,19 +235,20 @@ The `.ts` source uses remote CDN URLs; the delivered `.js` uses local bundled as
 
 ## 6. Next Actions
 
-1. Create `PHASE_01_REQUIREMENTS_TRACEABILITY.md` — map every Phase 01 requirement to implementation/evidence/gap/action
-2. Create `PHASE_01_REMEDIATION_REPORT.md` — document confirmed bounded fixes (camera lifecycle, face ambiguity)
-3. Create `PHASE_01_TEST_EVIDENCE.md` — record all test results with PASS/NOT TESTED/BLOCKED distinctions
-4. Post all four reports to GitHub Issue #1
-5. Implement bounded camera lifecycle fix (stream release on failure paths)
-6. Document face ambiguity threshold as provisional with device-level test plan
+## 6. Next Actions
+
+1. Commit and push reconciled Stage 0 documentation to `phase-01/work-audit-2026-12-27`
+2. Device-level testing of R1 and R2 on iPhone 17 Pro Max (iOS 27.2.1, Safari) — Gate E
+3. Owner review of R3 (project license) and R4 (WASM licensing)
+4. Report results to Issue #1
 
 ---
 
 ## Limitations
 
 - No physical device testing performed; all mobile verification via Chrome headless viewport emulation
-- No camera failure scenarios exercised
+- R1 (camera lifecycle) and R2 (face ambiguity) implemented in commit `ce6a153` but NOT device-tested
+- Gate E (iOS Safari Compatibility) added to all docs but NOT device-tested — iPhone 17 Pro Max (iOS 27.2.1, Safari) is the designated test device
 - No CI browser-app validation exists
 - Licensing assessment is project compliance, not a legal opinion
 - Source repo (`BarakBurger/cmein-makeup`) is the upstream; target repo (`nematisajjad8717-ship-it/beauty-studio`) is the delivery destination

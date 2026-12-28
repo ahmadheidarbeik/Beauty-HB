@@ -43,6 +43,34 @@ For an optional ranking pilot use ten new comparison sessions. Require eight or 
 
 Offer simple regional notes only when the artist says they change an actionable choice. Use separate single-use blotting sheets under the salon's hygiene practice. Record qualitative observation and source, never a sebum percentage. Skip on request. Defer hydration pens, magnifiers and polarizers. If this step adds time without changing a decision, omit it.
 
+## E · iOS Safari Compatibility & Validation
+
+**Designated physical test device:** iPhone 17 Pro Max, iOS 27.2.1, Safari (assigned for Stage 0 device testing, not yet executed).
+
+**Minimum test matrix (proposed for Owner review):**
+- iPhone 17 Pro Max, iOS 27.2.1, Safari — primary test device
+- HTTPS secure-context requirement for camera access (getUserMedia)
+- LAN access via `http://<laptop-ip>:8000/test.html` (HTTP only — camera blocked on iOS Safari without HTTPS)
+
+**Test cases (all NOT TESTED until physical device execution):**
+
+| Test ID | Requirement | Acceptance Criterion | Status |
+|---------|-------------|---------------------|--------|
+| E1 | HTTPS and camera permissions | Camera access works with proper permissions on HTTPS; denial handled gracefully on HTTP | NOT TESTED |
+| E2 | Camera init and release | Stream tracks released on all start/stop/restart/interrupted session paths | NOT TESTED |
+| E3 | MediaPipe JS/WASM/model loading | MediaPipe loads without errors; WASM initializes correctly | NOT TESTED |
+| E4 | Face detection and RETRY_CROPS | Correct accept/reject for single-face, dominant-primary, ambiguous multi-face | NOT TESTED |
+| E5 | Lip Colour / Eye Shadow / Blush | All three effects render correctly separately and together | NOT TESTED |
+| E6 | Touch, orientation, safe areas | No clipped content; correct layout in portrait and landscape; safe areas respected | NOT TESTED |
+| E7 | Memory pressure and long session | No memory leaks or crashes over extended use | NOT TESTED |
+| E8 | First load vs repeat load | Acceptable load times on both first and repeat loads | NOT TESTED |
+| E9 | Offline after provisioning | All three looks work offline after a complete online provisioning pass | NOT TESTED |
+| E10 | Privacy/no image transmission | Zero client-image uploads on the tested iOS build | NOT TESTED |
+
+**Important:** Desktop emulation does not prove iOS Safari compatibility. All Gate E items require physical iPhone 17 Pro Max (iOS 27.2.1, Safari) testing with evidence (build/commit, Safari version, test steps, outcomes, screenshots/logs).
+
+**HTTPS requirement:** iOS Safari enforces secure contexts for `getUserMedia`. The current development server serves HTTP only on `0.0.0.0:8000`. Camera access on iOS Safari will be blocked over HTTP. A self-signed certificate may be used for local testing; iOS Safari will display a certificate warning that the user must manually accept. This does not weaken browser security.
+
 ## Integrated release checks
 
 | Test | Expected outcome |

@@ -13,7 +13,7 @@
 
 This report documents confirmed, bounded Phase 01 remediation items identified from the PR #2 review findings (A–E) and the read-only audit. All changes are reversible, traceable to a Phase 01 requirement or confirmed defect, and preserve the three approved effects (Lip Colour, Eye Shadow, Blush).
 
-No changes have been committed yet. This report defines the remediation plan; implementation follows Owner review.
+R1 and R2 are implemented in commit `ce6a153` on branch `phase-01/work-audit-2026-12-27`. Both changes are source-reviewed but NOT device-tested. Implementation follows Owner review.
 
 ---
 
@@ -59,7 +59,8 @@ In `camera-manager.js` `start()`:
 - Device-level test: video timeout → verify stream released, timeout cleared
 
 ### Status
-NOT IMPLEMENTED — awaiting Owner review of remediation plan
+
+IMPLEMENTED — commit `ce6a153`. Source-reviewed, NOT device-tested.
 
 ---
 
@@ -97,7 +98,8 @@ Additionally, the RETRY_CROPS path (lines 86–99) finds a face in a cropped reg
 - Record accept/reject outcome for each case
 
 ### Status
-NOT IMPLEMENTED — awaiting Owner review of remediation plan
+
+IMPLEMENTED — commit `ce6a153`. Source-reviewed, NOT device-tested.
 
 ---
 
@@ -133,8 +135,8 @@ PENDING / OWNER DECISION REQUIRED — The exact `@mediapipe/tasks-vision@0.10.14
 
 | Item | Requirement | File(s) | Risk | Status | Owner Decision Required? |
 |------|-------------|---------|------|--------|--------------------------|
-| R1 | Camera lifecycle stream cleanup | `camera-manager.js` | Low | NOT IMPLEMENTED | No |
-| R2 | Face ambiguity threshold documentation | `engine-local.js`, `engine-local.ts` | None | NOT IMPLEMENTED | No |
+| R1 | Camera lifecycle stream cleanup | `camera-manager.js` | Low | IMPLEMENTED (ce6a153), NOT device-tested | No |
+| R2 | Face ambiguity threshold documentation | `engine-local.js`, `engine-local.ts` | None | IMPLEMENTED (ce6a153), NOT device-tested | No |
 | R3 | Beauty Studio project license | N/A | None | PENDING | Yes |
 | R4 | MediaPipe WASM licensing gate | N/A | N/A | PENDING | Yes |
 
@@ -155,9 +157,7 @@ PENDING / OWNER DECISION REQUIRED — The exact `@mediapipe/tasks-vision@0.10.14
 
 ## Next Actions
 
-1. Post this report to GitHub Issue #1
-2. Owner review of R1 and R2 remediation plan
-3. If approved, implement R1 (camera-manager.js) and R2 (engine-local.js/ts)
-4. Device-level testing of fixes
-5. Commit and push to `phase-01/work-audit-2026-12-27`
-6. Report results to Issue #1
+1. Commit and push reconciled Stage 0 documentation to `phase-01/work-audit-2026-12-27`
+2. Device-level testing of R1 and R2 on iPhone 17 Pro Max (iOS 27.2.1, Safari)
+3. Owner review of R3 (project license) and R4 (WASM licensing)
+4. Report results to Issue #1

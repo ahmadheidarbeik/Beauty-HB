@@ -66,6 +66,28 @@
 
 ---
 
+### Gate E — iOS Safari Compatibility & Validation
+
+**Designated test device:** iPhone 17 Pro Max, iOS 27.2.1, Safari (NOT yet tested)
+**Environment:** Physical iOS device — no testing performed in this session.
+
+| Test ID | Question/Hypothesis | Method | Acceptance Criterion | Observed Result | Decision Affected | Status |
+|---------|---------------------|--------|---------------------|-----------------|-------------------|--------|
+| E1 | iOS Safari: HTTPS/camera permissions | Device-level test not yet arranged | Camera access works with proper permissions; denial handled gracefully | Not executed | iOS camera access | NOT TESTED |
+| E2 | iOS Safari: Camera init and release | Device-level test not yet arranged | Stream tracks released on all failure paths | R1 source-implemented (ce6a153), NOT device-tested | iOS camera lifecycle | IMPLEMENTED (ce6a153), NOT device-tested |
+| E3 | iOS Safari: MediaPipe/WASM/model loading | Device-level test not yet arranged | MediaPipe loads without errors on iOS Safari | Not executed | iOS MediaPipe compatibility | NOT TESTED |
+| E4 | iOS Safari: Face detection and RETRY_CROPS | Device-level test not yet arranged | Correct accept/reject on iOS Safari | R2 source-implemented (ce6a153), NOT device-tested | iOS face detection | IMPLEMENTED (ce6a153), NOT device-tested |
+| E5 | iOS Safari: Lip Colour / Eye Shadow / Blush | Device-level test not yet arranged | All three effects render correctly | Not executed | iOS effect rendering | NOT TESTED |
+| E6 | iOS Safari: Touch, orientation, safe areas | Device-level test not yet arranged | No clipped content, correct layout | Not executed | iOS UI layout | NOT TESTED |
+| E7 | iOS Safari: Memory and long sessions | Device-level test not yet arranged | No memory leaks or crashes | Not executed | iOS memory stability | NOT TESTED |
+| E8 | iOS Safari: First load vs repeat load | Device-level test not yet arranged | Acceptable load times both first and repeat | Not executed | iOS load performance | NOT TESTED |
+| E9 | iOS Safari: Offline after provisioning | Device-level test not yet arranged | All three looks work offline after provisioning | Not executed | iOS offline operation | NOT TESTED |
+| E10 | iOS Safari: Privacy/no image transmission | Device-level test not yet arranged | Zero client-image uploads on iOS Safari | Not executed | iOS privacy | NOT TESTED |
+
+**No physical-device evidence exists for Gate E.** All items marked NOT TESTED (or IMPLEMENTED/SOURCE-REVIEWED only for source-level changes) until iPhone 17 Pro Max testing is executed.
+
+---
+
 ### Gate D — Optional Observations
 
 | Test ID | Question/Hypothesis | Method | Acceptance Criterion | Observed Result | Decision Affected | Status |
@@ -120,7 +142,8 @@ Chrome headless (`--enable-logging --v=1`) at viewport 375px: Zero JavaScript er
 |--------|-------|-------|
 | PASS | 1 | HTTP asset verification (8 assets), viewport emulation (6 widths), console errors |
 | FAIL | 0 | — |
-| NOT TESTED | 24 | Gates A1–A7 (except historical), B1–B8, C1–C4, D1, integrated release checks (except undo/reset) |
+| NOT TESTED | 34 | Gates A1–A7 (except historical), B1–B8, C1–C4, D1, E1, E3, E5–E10, integrated release checks (except undo/reset) |
+| IMPLEMENTED / SOURCE-REVIEWED | 4 | E2 (iOS camera), E4 (iOS face detection), R1 camera lifecycle, R2 face ambiguity |
 | BLOCKED / OWNER DECISION REQUIRED | 1 | C4 (assisted colour decision) |
 | REPORTED / HISTORICAL | 4 | A6, A7, B6, E2 (model), integrated undo/reset, privacy audit |
 

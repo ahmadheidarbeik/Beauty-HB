@@ -56,16 +56,16 @@ Offer simple regional notes only when the artist says they change an actionable 
 
 | Test ID | Requirement | Acceptance Criterion | Status |
 |---------|-------------|---------------------|--------|
-| E1 | HTTPS and camera permissions | Camera access works with proper permissions on HTTPS; denial handled gracefully on HTTP | NOT TESTED |
-| E2 | Camera init and release | Stream tracks released on all start/stop/restart/interrupted session paths | NOT TESTED |
-| E3 | MediaPipe JS/WASM/model loading | MediaPipe loads without errors; WASM initializes correctly | NOT TESTED |
-| E4 | Face detection and RETRY_CROPS | Correct accept/reject for single-face, dominant-primary, ambiguous multi-face | NOT TESTED |
-| E5 | Lip Colour / Eye Shadow / Blush | All three effects render correctly separately and together | NOT TESTED |
-| E6 | Touch, orientation, safe areas | No clipped content; correct layout in portrait and landscape; safe areas respected | NOT TESTED |
-| E7 | Memory pressure and long session | No memory leaks or crashes over extended use | NOT TESTED |
-| E8 | First load vs repeat load | Acceptable load times on both first and repeat loads | NOT TESTED |
-| E9 | Offline after provisioning | All three looks work offline after a complete online provisioning pass | NOT TESTED |
-| E10 | Privacy/no image transmission | Zero client-image uploads on the tested iOS build | NOT TESTED |
+| I1 | HTTPS and camera permissions | Camera access works with proper permissions on HTTPS; denial handled gracefully on HTTP | NOT TESTED |
+| I2 | Camera init and release | Stream tracks released on all start/stop/restart/interrupted session paths | NOT TESTED |
+| I3 | MediaPipe JS/WASM/model loading | MediaPipe loads without errors; WASM initializes correctly | NOT TESTED |
+| I4 | Face detection and RETRY_CROPS | Correct accept/reject for single-face, dominant-primary, ambiguous multi-face | NOT TESTED |
+| I5 | Lip Colour / Eye Shadow / Blush | All three effects render correctly separately and together | NOT TESTED |
+| I6 | Touch, orientation, safe areas | No clipped content; correct layout in portrait and landscape; safe areas respected | NOT TESTED |
+| I7 | Memory pressure and long session | No memory leaks or crashes over extended use | NOT TESTED |
+| I8 | First load vs repeat load | Acceptable load times on both first and repeat loads | NOT TESTED |
+| I9 | Offline after provisioning | All three looks work offline after a complete online provisioning pass | NOT TESTED |
+| I10 | Privacy/no image transmission | Zero client-image uploads on the tested iOS build | NOT TESTED |
 
 **Important:** Desktop emulation does not prove iOS Safari compatibility. All Gate E items require physical iPhone 17 Pro Max (iOS 27.2.1, Safari) testing with evidence (build/commit, Safari version, test steps, outcomes, screenshots/logs).
 

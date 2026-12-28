@@ -42,6 +42,32 @@
 2. **Eye Shadow** — Preserved unchanged in `engine-local.js` / `engine-local.ts`
 3. **Blush** — Preserved unchanged in `engine-local.js` / `engine-local.ts`
 
+### Owner-Approved Requirement: Simultaneous Multi-Effect Makeup Composition (Full Makeup)
+Approved by Engineer Ahmad, 28 December 2026. The application and CMeIn engine must support multiple independent makeup effects rendered simultaneously on the same live face.
+
+| Requirement ID | Requirement |
+|---|---|
+| FM-1 | Activating an effect must not remove or disable previously activated effects |
+| FM-2 | Each effect must have independent enable/disable, color, and parameter controls |
+| FM-3 | Changing one effect must not unintentionally alter other active effects |
+| FM-4 | All active effects must be composited into one coherent live preview |
+| FM-5 | Makeup layers must remain correctly aligned with the face during movement and tracking updates |
+| FM-6 | The architecture must support future makeup effects without requiring a fundamental redesign |
+| FM-7 | The architecture must target Android, iOS, Windows, and macOS, with compatibility verified through platform-specific testing |
+| FM-8 | The existing approved effects — Lip Colour, Eye Shadow, and Blush — must all support simultaneous composition |
+
+**Implementation constraint:** Documentation and analysis first; do not begin implementation yet. Do not modify the three existing approved effects. Preserve all existing work and current Git state.
+
+### Current Rendering Architecture Assessment (read-only)
+- `renderLook(out, points, look)` in `engine-local.js` / `engine-local.ts` renders one `Look` object with all effects (lips, eyes, lashes, skin, sculpt, glow)
+- Effects paint sequentially onto one canvas: skin → glow → sculpt → blush → eyes → lashes → lips (lips painted last)
+- Each effect creates its own mask from face landmarks (478 MediaPipe Face Landmarker points)
+- Single face detection provides normalized landmarks; all effects share the same geometry
+- No shared mutable state between effects; no layer management; no explicit effect ordering control
+- Canvas 2D API with `globalCompositeOperation` blend modes; no WebGL
+- Effects CAN be active simultaneously already but with fixed paint order and no layer stack
+
+
 ### Non-Core Features (Conditional / Later)
 - Reference-assisted colour, swatch capture, jawline comparison (Gate C decision pending)
 - Outfit coordination, self-makeup lesson, local barcode lookup, wear comparison, commercial connectors (Phase 02+)
@@ -558,6 +584,9 @@ The `.ts` source uses remote CDN URLs; the delivered `.js` uses local bundled as
 | 8 | Owner decision on R4 (MediaPipe WASM third-party obligations) | Engineer Ahmad | Blocks commercial distribution |
 | 9 | Owner decision on C4 (assisted colour enable/defer/stop) | Engineer Ahmad | BLOCKED — awaits C1–C3 results |
 | 10 | CI browser-app validation (add browser smoke test to build.yml) | TBD | CI currently only runs `tsc` |
+| 11 | Technical assessment: simultaneous multi-effect makeup composition (FM-1–FM-8) | Babak | Owner-approved requirement; documentation complete, implementation pending |
+| 12 | Architecture proposal for layered makeup composition | Babak | Owner-approved requirement; analysis complete, implementation pending |
+| 13 | Validation strategy for simultaneous effects and platform compatibility | Babak | Owner-approved requirement; analysis complete, implementation pending |
 
 ### Do NOT Do Next
 - Do not merge PR #2
@@ -566,6 +595,7 @@ The `.ts` source uses remote CDN URLs; the delivered `.js` uses local bundled as
 - Do not deploy the application
 - Do not upgrade MediaPipe runtime without Owner review
 - Do not declare Phase 01 complete
+- Do not begin implementation of simultaneous makeup composition (documentation and analysis only)
 
 ---
 

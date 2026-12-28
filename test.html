@@ -107,6 +107,8 @@
     <div class="lux-btn-group">
       <button id="btnCameraStart" class="lux-btn primary">Start Camera</button>
       <button id="btnCameraStop" class="lux-btn danger" disabled>Stop Camera</button>
+      <button id="btnCameraCapture" class="lux-btn" disabled>Capture</button>
+      <button id="btnCameraRetake" class="lux-btn" disabled>Retake</button>
     </div>
     <p id="camera-status">Camera not started</p>
   </section>
@@ -302,6 +304,7 @@
   // ============ CAMERA MANAGER INTEGRATION ============
   let cameraManager = null;
   let cameraActiveLook = null;
+  let cameraCaptured = false;
 
   // Unified render: draw source (image or video) to preview canvas, then apply look
   function renderLookToCanvas(source, look) {
@@ -320,8 +323,9 @@
     els.cameraStatus.textContent = 'Requesting camera permission...';
 
     cameraManager = new CameraManager();
-    cameraManager.setFrameCallback(async (videoEl) => {
-      // Draw raw video frame to ORIGINAL canvas
+  cameraManager.setFrameCallback(async (videoEl) => {
+    if (cameraCaptured) return;
+    // Draw raw video frame to ORIGINAL canvas
       const octx = els.origCanvas.getContext('2d');
       const scale = Math.min(400 / videoEl.videoWidth, 400 / videoEl.videoHeight);
       const dw = videoEl.videoWidth * scale;
@@ -402,6 +406,10 @@
       els.imageInput.disabled = true;
       els.btnDetect.disabled = true;
       els.btnReset.disabled = true;
+
+      cameraCaptured = false;
+      els.btnCameraCapture.disabled = false;
+      els.btnCameraRetake.disabled = true;
     } else {
       els.btnCameraStart.disabled = false;
       els.cameraStatus.textContent = `Camera error: ${result.error}`;
@@ -444,6 +452,82 @@
     els.luxDetectStatus.className = 'lux-metric-value';
     els.luxFaceCount.textContent = '—';
     els.luxLandmarkCount.textContent = '—';
+
+    cameraCaptured = false;
+    els.btnCameraCapture.disabled = false;
+    els.btnCameraRetake.disabled = true;
+  });
+
+  // Camera capture — take a still frame from the active camera stream
+  els.btnCameraCapture.addEventListener('click', async () => {
+    if (!cameraManager || !cameraManager.isCameraActive) return;
+    const video = els.cameraVideo;
+    if (!video.videoWidth || !video.videoHeight) {
+      els.cameraStatus.textContent = 'No video frame available';
+      return;
+    }
+
+    // Size canvas to native video resolution (no upscaling)
+    els.previewCanvas.width = video.videoWidth;
+    els.previewCanvas.height = video.videoHeight;
+    els.origCanvas.width = video.videoWidth;
+    els.origCanvas.height = video.videoHeight;
+
+    // Draw current frame to both canvases
+    const octx = els.origCanvas.getContext('2d');
+    octx.drawImage(video, 0, 0);
+    const pctx = els.previewCanvas.getContext('2d');
+    pctx.drawImage(video, 0, 0);
+
+    // Run face detection on the captured frame
+    els.btnDetect.disabled = true;
+    els.detectResult.className = 'status';
+    els.detectResult.textContent = 'Detecting...';
+    try {
+      const res = await engine.detectFace(video);
+      currentPoints = res.ok ? res.points : null;
+      if (res.ok) {
+        els.detectResult.className = 'status ok';
+        els.detectResult.textContent = `Face detected — ${res.points.length} landmarks`;
+        els.btnLip.disabled = false;
+        els.btnEye.disabled = false;
+        els.btnBlush.disabled = false;
+        // Apply camera active look if set
+        if (cameraActiveLook) {
+          renderLookToCanvas(video, cameraActiveLook);
+        }
+      } else {
+        currentPoints = null;
+        els.detectResult.className = 'status error';
+        els.detectResult.textContent = `No face: ${res.reason}`;
+        els.btnLip.disabled = true;
+        els.btnEye.disabled = true;
+        els.btnBlush.disabled = true;
+      }
+    } catch (e) {
+      currentPoints = null;
+      els.detectResult.className = 'status error';
+      els.detectResult.textContent = `Error: ${e}`;
+      els.btnLip.disabled = true;
+      els.btnEye.disabled = true;
+      els.btnBlush.disabled = true;
+    } finally {
+      els.btnDetect.disabled = false;
+    }
+
+    cameraCaptured = true;
+    els.btnCameraCapture.disabled = true;
+    els.btnCameraRetake.disabled = false;
+    els.cameraStatus.textContent = 'Camera captured';
+  });
+
+  // Camera retake — return to live camera mode
+  els.btnCameraRetake.addEventListener('click', () => {
+    cameraCaptured = false;
+    els.btnCameraCapture.disabled = false;
+    els.btnCameraRetake.disabled = true;
+    els.cameraStatus.textContent = `Camera active (${els.cameraVideo.videoWidth}x${els.cameraVideo.videoHeight})`;
+    // The frame loop will resume drawing on the next animation frame
   });
 
   // ============ END CAMERA MANAGER INTEGRATION ============

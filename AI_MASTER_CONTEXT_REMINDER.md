@@ -79,12 +79,14 @@
 | `main` | Untouched | Default branch, must not be modified |
 | `docs/phase-01-reconciliation` | Exists | Richer Phase 01 documentation candidate; not merged |
 | `phase-01/implementation-2026-12-26` | Exists | Phase 01 implementation baseline (HEAD `f78e784`) |
-| `phase-01/work-audit-2026-12-27` | Active | Current work branch (HEAD `7c698d7`) |
+| `phase-01/work-audit-2026-12-27` | Active | Current work branch (HEAD `bce2447`) |
 | `delivery/cmein-beauty-studio` | Exists | CMeIn UI delivery branch (HEAD `9bc8760`) |
 
 ### Commits on Active Branch (`phase-01/work-audit-2026-12-27`)
 | SHA | Message | Status |
 |-----|---------|--------|
+| `bce2447` | Fix stale references in PHASE_01_COMPLETION_AUDIT.md | Pushed to origin |
+| `55ba721` | Add AI_MASTER_CONTEXT_REMINDER.md — permanent project context reminder | Pushed to origin |
 | `7c698d7` | Stage 0 quality corrections: fix requirement identifier collision, cross-document consistency | Pushed to origin |
 | `558c429` | Stage 0: Reconcile Phase 01 docs with ce6a153, add Gate E iOS Safari validation | Pushed to origin |
 | `ce6a153` | Phase 01 remediation: camera lifecycle cleanup + face ambiguity documentation | Pushed to origin |
@@ -319,14 +321,27 @@ The `.ts` source uses remote CDN URLs; the delivered `.js` uses local bundled as
 
 ### HTTPS Requirement for iOS
 - iOS Safari enforces secure contexts for `getUserMedia`
-- Current server serves HTTP only on `0.0.0.0:8000`
-- Camera access on iOS Safari will be blocked over HTTP
-- Self-signed certificate may be used for local testing (iOS Safari shows certificate warning requiring manual acceptance)
+- HTTP server on port 8000: Camera access on iOS Safari will be blocked over HTTP
+- HTTPS server configured on port 8443 (`0.0.0.0:8443`), PID 24664
+- CA certificate: `C:\Users\Ahmad\AppData\Local\Temp\kilo\certs\ca-cert.cer` (DER format, for iPhone installation)
+- CA certificate SHA-256: `9418d23652dfe7f9aef6e4e30f925e091740e939873781cdd897e9df960703fa`
+- Server certificate SHA-256: `d7877783360470d356032f130e221f9ae7f5038c17de542683d1ef1667c83dc5`
+- Certificate chain verified: CA=TRUE (critical), server CA=FALSE (critical), EKU=TLS Server Auth, SANs include IP 192.168.1.114
+- All 8 key assets verified HTTP 200 over HTTPS on both localhost and LAN
+- CA private key remains on Windows machine only, not shared
 
 ### URLs
-- Desktop: `http://localhost:8000/test.html`
-- Android LAN: `http://192.168.1.114:8000/test.html` (same Wi-Fi required)
-- iOS LAN: `http://192.168.1.114:8000/test.html` (same Wi-Fi required)
+- Desktop HTTPS: `https://localhost:8443/test.html`
+- Android LAN HTTPS: `https://192.168.1.114:8443/test.html` (same Wi-Fi required)
+- iOS LAN HTTPS: `https://192.168.1.114:8443/test.html` (same Wi-Fi required)
+- HTTP (legacy): `http://localhost:8000/test.html` and `http://192.168.1.114:8000/test.html`
+
+**iPhone prerequisite:** Before opening the URL on iPhone, install and trust `ca-cert.cer`:
+1. Transfer `ca-cert.cer` to iPhone (AirDrop, email, etc.)
+2. Open the file → install configuration profile
+3. Settings > General > About > Certificate Trust Settings
+4. Enable trust for "CMeIn Local Test CA"
+5. Open Safari → navigate to the iPhone URL above
 
 ---
 
@@ -491,6 +506,10 @@ The `.ts` source uses remote CDN URLs; the delivered `.js` uses local bundled as
 | 2026-12-28 | Stage 0 quality corrections committed as `7c698d7` (identifier collision fix) | Babak |
 | 2026-12-28 | Stage 0 corrections report posted to Issue #1 (comment 8156725419) | Babak |
 | 2026-12-28 | AI_MASTER_CONTEXT_REMINDER.md created | Babak |
+| 2026-12-28 | HTTPS server started on port 8443 with CA + server cert chain (CA=TRUE, server=CA=FALSE, EKU=TLS Server Auth, SANs: localhost, DESKTOP-DPI0BC4, 192.168.1.114) | Babak |
+| 2026-12-28 | Certificate verification completed — CA/served cert chain verified, all assets HTTP 200 over HTTPS | Babak |
+| 2026-12-28 | Final Phase 01 engineering audit reports created (FINAL_ENGINEERING_AUDIT.md, FINAL_GATE_ASSESSMENT.md, FINAL_REMEDIATION_BACKLOG.md) | Babak |
+| 2026-12-28 | Final audit reports committed as `bce2447` and pushed to origin | Babak |
 
 ---
 
@@ -530,12 +549,15 @@ The `.ts` source uses remote CDN URLs; the delivered `.js` uses local bundled as
 | Priority | Action | Responsible | Reason |
 |----------|--------|-------------|--------|
 | 1 | Verify local server on port 8000 is still running; restart if needed | Babak | Server may have stopped between sessions |
-| 2 | Device-level testing of R1/R2 on iPhone 17 Pro Max (iOS 27.2.1, Safari) | Engineer Ahmad + Babak | Gate E requires physical device; R1/R2 source-reviewed but not device-tested |
-| 3 | Owner decision on R3 (Beauty Studio project license) | Engineer Ahmad | Required before any distribution |
-| 4 | Owner decision on R4 (MediaPipe WASM third-party obligations) | Engineer Ahmad | Blocks commercial distribution |
-| 5 | HTTPS setup for iOS camera testing | TBD | iOS Safari blocks getUserMedia over HTTP |
-| 6 | Physical device testing for Gates A–D | Engineer Ahmad | No Android/iOS device testing performed |
-| 7 | CI browser-app validation (add browser smoke test to build.yml) | TBD | CI currently only runs `tsc` |
+| 2 | iPhone certificate trust installation | Engineer Ahmad | Install ca-cert.cer on iPhone, enable trust in Settings > General > About > Certificate Trust Settings |
+| 3 | Device-level testing of R1/R2 on iPhone 17 Pro Max (iOS 27.2.1, Safari) | Engineer Ahmad + Babak | Gate E requires physical device; R1/R2 source-reviewed but not device-tested |
+| 4 | Gate A device testing (5 people × 2 phones × 3 captures) | Engineer Ahmad | No device testing performed yet |
+| 5 | Gate B artist review (15 source/look pairs) | Engineer Ahmad + artist | No artist review conducted |
+| 6 | Gate C colour testing (acquire target, conduct trials) | Engineer Ahmad | No colour target or measurement setup |
+| 7 | Owner decision on R3 (Beauty Studio project license) | Engineer Ahmad | Required before any distribution |
+| 8 | Owner decision on R4 (MediaPipe WASM third-party obligations) | Engineer Ahmad | Blocks commercial distribution |
+| 9 | Owner decision on C4 (assisted colour enable/defer/stop) | Engineer Ahmad | BLOCKED — awaits C1–C3 results |
+| 10 | CI browser-app validation (add browser smoke test to build.yml) | TBD | CI currently only runs `tsc` |
 
 ### Do NOT Do Next
 - Do not merge PR #2

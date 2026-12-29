@@ -462,9 +462,27 @@
   els.btnCameraCapture.addEventListener('click', async () => {
     if (!cameraManager || !cameraManager.isCameraActive) return;
     const video = els.cameraVideo;
+
+    // Wait for video dimensions — iOS Safari can delay populating videoWidth/videoHeight
     if (!video.videoWidth || !video.videoHeight) {
-      els.cameraStatus.textContent = 'No video frame available';
-      return;
+      els.cameraStatus.textContent = 'Waiting for video frame...';
+      await new Promise(resolve => {
+        const check = () => {
+          if (video.videoWidth && video.videoHeight) {
+            resolve(true);
+          } else if (video.readyState >= 2) {
+            // HAVE_CURRENT_DATA or better — try anyway
+            resolve(true);
+          } else {
+            requestAnimationFrame(check);
+          }
+        };
+        check();
+      });
+      if (!video.videoWidth || !video.videoHeight) {
+        els.cameraStatus.textContent = 'No video frame available';
+        return;
+      }
     }
 
     // Size canvas to native video resolution (no upscaling)

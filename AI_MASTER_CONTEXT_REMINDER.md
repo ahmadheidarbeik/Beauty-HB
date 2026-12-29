@@ -105,7 +105,7 @@ Approved by Engineer Ahmad, 28 December 2026. The application and CMeIn engine m
 | `main` | Untouched | Default branch, must not be modified |
 | `docs/phase-01-reconciliation` | Exists | Richer Phase 01 documentation candidate; not merged |
 | `phase-01/implementation-2026-12-26` | Exists | Phase 01 implementation baseline (HEAD `f78e784`) |
-| `phase-01/work-audit-2026-12-27` | Active | Current work branch (HEAD `80fa1fd`) |
+| `phase-01/work-audit-2026-12-27` | Active | Current work branch (HEAD `a79e0fa`) |
 | `delivery/cmein-beauty-studio` | Exists | CMeIn UI delivery branch (HEAD `9bc8760`) |
 
 ### Commits on Active Branch (`phase-01/work-audit-2026-12-27`)
@@ -536,6 +536,10 @@ The `.ts` source uses remote CDN URLs; the delivered `.js` uses local bundled as
 | 2026-12-28 | Certificate verification completed — CA/served cert chain verified, all assets HTTP 200 over HTTPS | Babak |
 | 2026-12-28 | Final Phase 01 engineering audit reports created (FINAL_ENGINEERING_AUDIT.md, FINAL_GATE_ASSESSMENT.md, FINAL_REMEDIATION_BACKLOG.md) | Babak |
 | 2026-12-28 | Final audit reports committed as `bce2447` and pushed to origin | Babak |
+| 2026-12-28 | Capture feature implemented in test.html — Capture/Retake buttons for still-photo capture from camera stream | Babak |
+| 2026-12-28 | iOS Safari Capture fix committed as `a79e0fa` — retry loop for delayed videoWidth/videoHeight on iOS Safari | Babak |
+| 2026-12-28 | Final Phase 01 documentation corrections committed as `e8c567f` — Gate D status clarified, HEAD reconciled | Babak |
+| 2026-12-29 | Capture fix verified on local server port 8000 — HTTP 200, all assets load, Capture/Retake buttons present | Babak |
 
 ---
 
@@ -576,17 +580,18 @@ The `.ts` source uses remote CDN URLs; the delivered `.js` uses local bundled as
 |----------|--------|-------------|--------|
 | 1 | Verify local server on port 8000 is still running; restart if needed | Babak | Server may have stopped between sessions |
 | 2 | iPhone certificate trust installation | Engineer Ahmad | Install ca-cert.cer on iPhone, enable trust in Settings > General > About > Certificate Trust Settings |
-| 3 | Device-level testing of R1/R2 on iPhone 17 Pro Max (iOS 27.2.1, Safari) | Engineer Ahmad + Babak | Gate E requires physical device; R1/R2 source-reviewed but not device-tested |
-| 4 | Gate A device testing (5 people × 2 phones × 3 captures) | Engineer Ahmad | No device testing performed yet |
-| 5 | Gate B artist review (15 source/look pairs) | Engineer Ahmad + artist | No artist review conducted |
-| 6 | Gate C colour testing (acquire target, conduct trials) | Engineer Ahmad | No colour target or measurement setup |
-| 7 | Owner decision on R3 (Beauty Studio project license) | Engineer Ahmad | Required before any distribution |
-| 8 | Owner decision on R4 (MediaPipe WASM third-party obligations) | Engineer Ahmad | Blocks commercial distribution |
-| 9 | Owner decision on C4 (assisted colour enable/defer/stop) | Engineer Ahmad | BLOCKED — awaits C1–C3 results |
-| 10 | CI browser-app validation (add browser smoke test to build.yml) | TBD | CI currently only runs `tsc` |
-| 11 | Technical assessment: simultaneous multi-effect makeup composition (FM-1–FM-8) | Babak | Owner-approved requirement; documentation complete, implementation pending |
-| 12 | Architecture proposal for layered makeup composition | Babak | Owner-approved requirement; analysis complete, implementation pending |
-| 13 | Validation strategy for simultaneous effects and platform compatibility | Babak | Owner-approved requirement; analysis complete, implementation pending |
+| 3 | Device-level testing of Capture feature on iPhone 17 Pro Max (iOS 27.2.1, Safari) | Engineer Ahmad + Babak | Gate E requires physical device; Capture fix committed but not device-tested |
+| 4 | Device-level testing of R1/R2 on iPhone 17 Pro Max (iOS 27.2.1, Safari) | Engineer Ahmad + Babak | Gate E requires physical device; R1/R2 source-reviewed but not device-tested |
+| 5 | Gate A device testing (5 people × 2 phones × 3 captures) | Engineer Ahmad | No device testing performed yet |
+| 6 | Gate B artist review (15 source/look pairs) | Engineer Ahmad + artist | No artist review conducted |
+| 7 | Gate C colour testing (acquire target, conduct trials) | Engineer Ahmad | No colour target or measurement setup |
+| 8 | Owner decision on R3 (Beauty Studio project license) | Engineer Ahmad | Required before any distribution |
+| 9 | Owner decision on R4 (MediaPipe WASM third-party obligations) | Engineer Ahmad | Blocks commercial distribution |
+| 10 | Owner decision on C4 (assisted colour enable/defer/stop) | Engineer Ahmad | BLOCKED — awaits C1–C3 results |
+| 11 | CI browser-app validation (add browser smoke test to build.yml) | TBD | CI currently only runs `tsc` |
+| 12 | Technical assessment: simultaneous multi-effect makeup composition (FM-1–FM-8) | Babak | Owner-approved requirement; documentation complete, implementation pending |
+| 13 | Architecture proposal for layered makeup composition | Babak | Owner-approved requirement; analysis complete, implementation pending |
+| 14 | Validation strategy for simultaneous effects and platform compatibility | Babak | Owner-approved requirement; analysis complete, implementation pending |
 
 ### Do NOT Do Next
 - Do not merge PR #2
